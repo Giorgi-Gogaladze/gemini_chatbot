@@ -13,6 +13,7 @@ export default function Home() {
   )
 
   const inputRef = useRef<HTMLInputElement>(null);
+  const chatRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if(isChatOpen){
@@ -22,6 +23,10 @@ export default function Home() {
       return () => clearTimeout(timer)
     }
   }, [isChatOpen]);
+
+  useEffect(() => {
+    chatRef.current?.scrollTo({top: chatRef.current.scrollHeight, behavior: 'smooth'})
+  },[messages])
 
 
   const handleSendMessage = () => {
@@ -46,7 +51,7 @@ export default function Home() {
       }
       setMessages(prev => [...prev, bootreply]);
       setIstyping(false)
-    }, 20000);
+    }, 2000);
 
 
   }
@@ -83,7 +88,9 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="row-span-10 bg-gray-50 mx-4 overflow-y-auto flex flex-col gap-4 py-3 ">
+        <div 
+        ref={chatRef}
+        className="row-span-10 bg-gray-50 mx-4 overflow-y-auto flex flex-col gap-4 py-3 ">
           {messages.map((msg) => (
             <div 
             key={msg.id} 
