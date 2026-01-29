@@ -21,7 +21,7 @@
 body {
   background: var(--foreground);
   color: var(--background);
-  font-family:var(--font-techno), sans-serif;
+  font-family: sans-serif;
 }
 
 ::-webkit-scrollbar {

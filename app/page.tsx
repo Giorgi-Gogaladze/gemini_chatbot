@@ -29,30 +29,42 @@ export default function Home() {
   },[messages])
 
 
-  const handleSendMessage = () => {
+  const handleSendMessage = async () => {
     if(inputValue.trim() === '') return;
 
-    const newMessage = {
+    const userMessage = {
       id: Date.now(),
       text: inputValue,
       sender: 'user'
     }
+    setMessages(prev => [...prev, userMessage]);
 
-    setMessages(prev => [...prev, newMessage]);
+    const currentInput = inputValue;
     setInputValue('');
+    setIstyping(true);
 
-    setIstyping(true)
+    try {
+      const res = await fetch('/api/chat', {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: currentInput }),
+    });
 
-    setTimeout(() => {
-      const bootreply = {
-        id: Date.now() + 1,
-        text: 'Bot replied',
-        sender: 'bot'
-      }
-      setMessages(prev => [...prev, bootreply]);
+    if (!res.ok) throw new Error('API request failed');
+
+    const data = await res.json();
+
+    const botMsg = {
+      id: Date.now() + 1,
+      text: data.text,
+      sender: 'bot'
+    };
+    setMessages(prev => [...prev, botMsg]);
+    } catch (error) {
+      console.log(error)
+    }finally{
       setIstyping(false)
-    }, 2000);
-
+    }
 
   }
 

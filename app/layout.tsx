@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import { Orbitron, Inter,  } from "next/font/google";
 import "./globals.css";
 
-const technoFont = Orbitron({
+/* const technoFont = Orbitron({
   variable: "--font-techno",
   subsets: ["latin"],
-});
+}); */
 
 const sansFont = Inter({
   variable: "--font-sans",
@@ -25,7 +25,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${technoFont.variable} ${sansFont.variable} antialiased`}
+        className={` ${sansFont.variable} antialiased`}
       >
         {children}
       </body>
